@@ -18,16 +18,20 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
+      - name: Aceptar licencias de Android SDK
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+
       - name: Configurar Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
       - name: Compilar APK Debug
+        working-directory: MiEstanteAndroid
         run: gradle assembleDebug --no-daemon
 
       - name: Subir APK generado
         uses: actions/upload-artifact@v4
         with:
           name: MiEstante-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: MiEstanteAndroid/app/build/outputs/apk/debug/app-debug.apk
